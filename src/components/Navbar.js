@@ -1,15 +1,27 @@
 import React from "react";
+import { Navbar, Nav, Container } from "react-bootstrap";
 import { Link } from "react-router-dom";
 
-function Navbar() {
+function AppNavbar() {
   return (
-    <nav style={{ background: "#0d6efd", padding: "10px" }}>
-      <Link to="/" style={{ color: "white", margin: "10px" }}>Home</Link>
-      <Link to="/clients" style={{ color: "white", margin: "10px" }}>Clients</Link>
-      <Link to="/add-client" style={{ color: "white", margin: "10px" }}>Add Client</Link>
-      <Link to="/about" style={{ color: "white", margin: "10px" }}>About</Link>
-    </nav>
+    <Navbar bg="primary" variant="dark" expand="lg">
+      <Container>
+        <Navbar.Brand as={Link} to="/">
+          💰 MicroFinance Pro
+        </Navbar.Brand>
+        <Navbar.Toggle aria-controls="basic-navbar-nav" />
+        <Navbar.Collapse id="basic-navbar-nav">
+          <Nav className="ms-auto">
+            <Nav.Link as={Link} to="/">Home</Nav.Link>
+            <Nav.Link as={Link} to="/add">Add Client</Nav.Link>
+            <Nav.Link as={Link} to="/about">About</Nav.Link>
+            <Nav.Link as={Link} to="/contact">Contact</Nav.Link>
+          </Nav>
+        </Navbar.Collapse>
+      </Container>
+    </Navbar>
   );
 }
 
-export default Navbar;
+export default AppNavbar;
+

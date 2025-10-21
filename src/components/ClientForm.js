@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Form, Button, Container } from "react-bootstrap";
 
 function ClientForm({ addClient }) {
   const [formData, setFormData] = useState({
@@ -16,46 +17,55 @@ function ClientForm({ addClient }) {
 
   function handleSubmit(e) {
     e.preventDefault();
-    // Send the data to parent (App)
     addClient(formData);
-
-    // Clear form
     setFormData({ name: "", email: "", loanAmount: "" });
   }
 
   return (
-    <form onSubmit={handleSubmit} className="client-form">
-      <h2>Add New Client</h2>
+    <Container className="mt-5">
+      <h2 className="text-center mb-4">Add New Client</h2>
+      <Form onSubmit={handleSubmit} className="shadow p-4 rounded bg-light">
+        <Form.Group className="mb-3">
+          <Form.Label>Client Name</Form.Label>
+          <Form.Control
+            type="text"
+            name="name"
+            value={formData.name}
+            onChange={handleChange}
+            placeholder="Enter client name"
+            required
+          />
+        </Form.Group>
 
-      <input
-        type="text"
-        name="name"
-        placeholder="Client Name"
-        value={formData.name}
-        onChange={handleChange}
-        required
-      />
+        <Form.Group className="mb-3">
+          <Form.Label>Email</Form.Label>
+          <Form.Control
+            type="email"
+            name="email"
+            value={formData.email}
+            onChange={handleChange}
+            placeholder="Enter client email"
+            required
+          />
+        </Form.Group>
 
-      <input
-        type="email"
-        name="email"
-        placeholder="Client Email"
-        value={formData.email}
-        onChange={handleChange}
-        required
-      />
+        <Form.Group className="mb-3">
+          <Form.Label>Loan Amount ($)</Form.Label>
+          <Form.Control
+            type="number"
+            name="loanAmount"
+            value={formData.loanAmount}
+            onChange={handleChange}
+            placeholder="Enter loan amount"
+            required
+          />
+        </Form.Group>
 
-      <input
-        type="number"
-        name="loanAmount"
-        placeholder="Loan Amount"
-        value={formData.loanAmount}
-        onChange={handleChange}
-        required
-      />
-
-      <button type="submit">Add Client</button>
-    </form>
+        <Button variant="primary" type="submit" className="w-100">
+          Add Client
+        </Button>
+      </Form>
+    </Container>
   );
 }
 

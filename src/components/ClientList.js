@@ -1,18 +1,19 @@
 import React from "react";
 import ClientCard from "./ClientCard";
+import { Container } from "react-bootstrap";
 
 function ClientList({ clients }) {
   return (
-    <div className="client-list">
-      <h2>Client Records</h2>
+    <Container className="mt-4">
+      <h2 className="text-center mb-4">Client Records</h2>
       {clients.length === 0 ? (
-        <p>No clients yet. Add one using the form.</p>
+        <p className="text-center text-muted">No clients yet. Add one using the form.</p>
       ) : (
         clients.map((client) => (
           <ClientCard key={client.id} client={client} />
         ))
       )}
-    </div>
+    </Container>
   );
 }
 
