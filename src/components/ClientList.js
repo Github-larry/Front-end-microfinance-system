@@ -3,13 +3,15 @@ import ClientCard from "./ClientCard";
 
 function ClientList({ clients }) {
   return (
-    <div>
-      <h2>All Clients</h2>
-      <div>
-        {clients.map((client) => (
+    <div className="client-list">
+      <h2>Client Records</h2>
+      {clients.length === 0 ? (
+        <p>No clients yet. Add one using the form.</p>
+      ) : (
+        clients.map((client) => (
           <ClientCard key={client.id} client={client} />
-        ))}
-      </div>
+        ))
+      )}
     </div>
   );
 }
