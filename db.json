@@ -1,0 +1,18 @@
+{
+  "clients": [
+    {
+      "id": 1,
+      "name": "Evans Mutiso",
+      "email": "Evans@example.com",
+      "loanAmount": 500,
+      "status": "approved"
+    },
+    {
+      "id": 2,
+      "name": "Mary Wambui",
+      "email": "mary@example.com",
+      "loanAmount": 1000,
+      "status": "pending"
+    }
+  ]
+}

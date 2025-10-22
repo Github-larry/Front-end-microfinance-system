@@ -1,0 +1,10 @@
+.nav-link:hover {
+  background-color: #004c99 !important;
+  color: #fff !important;
+  transform: translateX(5px);
+}
+
+.nav-link.active {
+  background-color: #00b4d8 !important;
+  color: #fff !important;
+}

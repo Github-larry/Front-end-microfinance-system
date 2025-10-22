@@ -1,24 +1,60 @@
-// src/components/Sidebar.js
 import React from "react";
-import { Nav } from "react-bootstrap";
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
+import "bootstrap-icons/font/bootstrap-icons.css";
 
 function Sidebar() {
+  const menuItems = [
+    { path: "/", name: "Dashboard", icon: "bi-speedometer2" },
+    { path: "/clients", name: "Clients", icon: "bi-people" },
+    { path: "/add", name: "Add Client", icon: "bi-person-plus" },
+    { path: "/login", name: "Logout", icon: "bi-box-arrow-right" },
+  ];
+
   return (
     <div
-      className="d-flex flex-column bg-dark text-light vh-100 p-3"
-      style={{ width: "240px", position: "fixed", top: 0, left: 0 }}
+      className="d-flex flex-column p-3 text-white shadow-sm"
+      style={{
+        width: "250px",
+        backgroundColor: "#003366",
+        minHeight: "100vh",
+        position: "sticky",
+        top: 0,
+      }}
     >
-      <h4 className="text-center mb-4">💰 MicroFinance Pro</h4>
-      <Nav className="flex-column">
-        <Nav.Link as={Link} to="/" className="text-light mb-2">🏠 Dashboard</Nav.Link>
-        <Nav.Link as={Link} to="/clients" className="text-light mb-2">👥 Clients</Nav.Link>
-        <Nav.Link as={Link} to="/loans" className="text-light mb-2">💳 Loans</Nav.Link>
-        <Nav.Link as={Link} to="/reports" className="text-light mb-2">📊 Reports</Nav.Link>
-        <Nav.Link as={Link} to="/settings" className="text-light mb-2">⚙️ Settings</Nav.Link>
-      </Nav>
-      <div className="mt-auto text-center small text-muted">
-        © 2025 MicroFinance Pro
+      {/* 🏦 Brand Name */}
+      <div className="fs-4 fw-bold mb-4 text-center text-uppercase">
+        Micro<span style={{ color: "#00b4d8" }}>Finance</span>
+      </div>
+
+      {/* 🔗 Menu Links */}
+      <ul className="nav nav-pills flex-column mb-auto">
+        {menuItems.map((item, index) => (
+          <li key={index} className="nav-item">
+            <NavLink
+              to={item.path}
+              className={({ isActive }) =>
+                `nav-link d-flex align-items-center text-white mb-2 ${
+                  isActive ? "active" : ""
+                }`
+              }
+              style={{
+                backgroundColor: "transparent",
+                borderRadius: "10px",
+                padding: "10px 15px",
+                transition: "all 0.3s ease",
+              }}
+            >
+              <i className={`${item.icon} me-2 fs-5`}></i>
+              <span>{item.name}</span>
+            </NavLink>
+          </li>
+        ))}
+      </ul>
+
+      {/* ⚙️ Footer */}
+      <div className="mt-auto text-center small text-secondary">
+        <hr className="border-secondary" />
+        © 2025 MicroFinance
       </div>
     </div>
   );
