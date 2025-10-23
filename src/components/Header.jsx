@@ -7,7 +7,7 @@ function Header() {
   const navigate = useNavigate();
 
   const handleLogout = () => {
-    // Clear any saved user session later (for now just redirect)
+    // Clear any saved user session later 
     navigate("/login");
   };
 
@@ -37,10 +37,10 @@ function Header() {
             src="https://i.pravatar.cc/40"
             alt="profile"
             className="rounded-circle me-2"
-            width="40"
-            height="40"
+            width="30"
+            height="30"
           />
-          <span className="fw-semibold text-secondary">Admin</span>
+          <span className="fw-semibold text-secondary">Investor</span>
           <i className="bi bi-caret-down-fill ms-1"></i>
         </div>
 

@@ -5,8 +5,8 @@ import SummaryCard from "./SummaryCard";
 import { Card } from "react-bootstrap";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
-import Charts from "./Charts";
 import "../Dashboard.css";
+import "./About"
 
 
 
@@ -27,11 +27,11 @@ function Dashboard() {
           <div className="mb-4">
             <h4 className="fw-bold text-secondary">Welcome Back, Investor 👋</h4>
             <p className="text-muted">
-              Here’s an overview of your financial performance and client activity today.
+              Here's an overview of your financial performance and client activity today.
             </p>
           </div>
 
-          {/* 📦 Summary Cards */}
+        
           <div className="row g-3 mb-4">
             <div className="col-md-3">
               <SummaryCard title="Total Clients" value="245" icon="bi-people" color="#e3f2fd" />
@@ -62,7 +62,7 @@ function Dashboard() {
                       color: "#aaa",
                     }}
                   >
-                  <Charts />
+                
 
                   </div>
                 </Card.Body>

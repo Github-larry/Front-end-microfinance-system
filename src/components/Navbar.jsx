@@ -16,6 +16,10 @@ function AppNavbar() {
             <Nav.Link as={Link} to="/add">Add Client</Nav.Link>
             <Nav.Link as={Link} to="/about">About</Nav.Link>
             <Nav.Link as={Link} to="/contact">Contact</Nav.Link>
+            <li className="nav-item">
+              <Link className="nav-link" to="/loans">Loans</Link>
+            </li>
+
           </Nav>
         </Navbar.Collapse>
       </Container>

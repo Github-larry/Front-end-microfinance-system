@@ -1,18 +1,155 @@
 {
   "clients": [
     {
-      "id": 1,
-      "name": "Evans Mutiso",
-      "email": "Evans@example.com",
-      "loanAmount": 500,
-      "status": "approved"
+      "id": "1",
+      "name": "Alice Mwangi",
+      "email": "alice.mwangi@example.com",
+      "phone": "+254712345678",
+      "address": "Nairobi, Kenya",
+      "loanAmount": 50000,
+      "loanTerm": 12,
+      "status": "active",
+      "balance": 32000
     },
     {
-      "id": 2,
-      "name": "Mary Wambui",
-      "email": "mary@example.com",
-      "loanAmount": 1000,
-      "status": "pending"
+      "id": "2",
+      "name": "John Otieno",
+      "email": "john.otieno@example.com",
+      "phone": "+254701234567",
+      "address": "Kisumu, Kenya",
+      "loanAmount": 75000,
+      "loanTerm": 18,
+      "status": "active",
+      "balance": 50000
+    },
+    {
+      "id": "3",
+      "name": "Mary Wanjiku",
+      "email": "mary.wanjiku@example.com",
+      "phone": "+254798765432",
+      "address": "Eldoret, Kenya",
+      "loanAmount": 30000,
+      "loanTerm": 10,
+      "status": "completed",
+      "balance": 0
+    },
+    {
+      "id": "11a0",
+      "name": "Larry",
+      "email": "larrykibet25@gmail.com",
+      "phone": "+254 741418366",
+      "address": "Kiambu",
+      "loanAmount": "10000",
+      "loanTerm": "2",
+      "status": "active",
+      "balance": "10000"
+    },
+    {
+      "id": "b96a",
+      "name": "larry",
+      "email": "larry@gmail.com",
+      "phone": "+254 742424467",
+      "address": "Kiambu",
+      "loanAmount": "6000",
+      "loanTerm": "1",
+      "status": "active",
+      "balance": "6000"
+    }
+  ],
+  "loans": [
+    {
+      "id": "1",
+      "clientId": 1,
+      "amount": 50000,
+      "interestRate": 12,
+      "startDate": "2025-01-15",
+      "endDate": "2026-01-15",
+      "status": "active"
+    },
+    {
+      "id": "2",
+      "clientId": 2,
+      "amount": 75000,
+      "interestRate": 10,
+      "startDate": "2025-03-01",
+      "endDate": "2026-09-01",
+      "status": "active"
+    },
+    {
+      "id": "3",
+      "clientId": 3,
+      "amount": 30000,
+      "interestRate": 11,
+      "startDate": "2024-05-10",
+      "endDate": "2025-03-10",
+      "status": "completed"
+    }
+  ],
+  "payments": [
+    {
+      "id": "1",
+      "clientId": 1,
+      "loanId": 1,
+      "amountPaid": 10000,
+      "datePaid": "2025-05-01",
+      "paymentMethod": "M-Pesa"
+    },
+    {
+      "id": "2",
+      "clientId": 1,
+      "loanId": 1,
+      "amountPaid": 8000,
+      "datePaid": "2025-07-01",
+      "paymentMethod": "Bank Transfer"
+    },
+    {
+      "id": "3",
+      "clientId": 2,
+      "loanId": 2,
+      "amountPaid": 15000,
+      "datePaid": "2025-08-10",
+      "paymentMethod": "Cash"
+    }
+  ],
+  "staff": [
+    {
+      "id": "1",
+      "name": "James Kariuki",
+      "role": "Loan Officer",
+      "email": "james.kariuki@microfin.com",
+      "phone": "+254700111222"
+    },
+    {
+      "id": "2",
+      "name": "Sarah Njeri",
+      "role": "Accountant",
+      "email": "sarah.njeri@microfin.com",
+      "phone": "+254733444555"
+    },
+    {
+      "id": "3",
+      "name": "Kevin Ouma",
+      "role": "Branch Manager",
+      "email": "kevin.ouma@microfin.com",
+      "phone": "+254722666777"
+    }
+  ],
+  "reports": [
+    {
+      "id": "1",
+      "month": "October 2025",
+      "totalClients": 3,
+      "totalLoans": 155000,
+      "totalRepaid": 33000,
+      "arrears": 82000
+    },
+    {
+      "id": "2",
+      "month": "September 2025",
+      "totalClients": 3,
+      "totalLoans": 155000,
+      "totalRepaid": 27000,
+      "arrears": 91000
     }
   ]
 }
