@@ -25,13 +25,26 @@ function Dashboard() {
         <div className="container-fluid p-4">
           {/* 👋 Welcome Message */}
           <div className="mb-4">
-            <h4 className="fw-bold text-secondary">Welcome Back, Investor 👋</h4>
+            <h4 className="fw-bold text-secondary">Welcome</h4>
             <p className="text-muted">
               Here's an overview of your financial performance and client activity today.
             </p>
           </div>
+          {/* Quick Navigation Buttons */}
+          <div className="mb-4">
+            <a href="/loan-approval" className="btn btn-outline-primary me-2">
+              Manage Loans
+            </a>
+            <a href="/clients" className="btn btn-outline-secondary me-2">
+              View Clients
+            </a>
+            <a href="/add-client" className="btn btn-outline-success">
+              Add Client
+            </a>
+          </div>
 
-        
+
+
           <div className="row g-3 mb-4">
             <div className="col-md-3">
               <SummaryCard title="Total Clients" value="245" icon="bi-people" color="#e3f2fd" />
@@ -62,7 +75,7 @@ function Dashboard() {
                       color: "#aaa",
                     }}
                   >
-                
+
 
                   </div>
                 </Card.Body>

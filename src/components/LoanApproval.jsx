@@ -1,62 +1,63 @@
-import React, { useEffect, useState } from "react";
+// components/LoanApproval.js
+import React, { useState } from "react";
+import { Card, Button, Table } from "react-bootstrap";
 
 function LoanApproval() {
-  const [loans, setLoans] = useState([]);
+  const [loans, setLoans] = useState([
+    { id: 1, name: "Evelyn Cheptoo", amount: 1200, status: "Pending" },
+    { id: 2, name: "Domnic Solanke", amount: 850, status: "Pending" },
+    { id: 3, name: "Brian Otieno", amount: 500, status: "Approved" },
+  ]);
 
-  useEffect(() => {
-    fetch("http://localhost:3001/loans")
-      .then((res) => res.json())
-      .then((data) => setLoans(data))
-      .catch((err) => console.error("Error loading loans:", err));
-  }, []);
-
-  function handleApprove(id) {
-    fetch(`http://localhost:3001/loans/${id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ status: "Approved" }),
-    })
-      .then((res) => res.json())
-      .then(() => alert("Loan approved successfully"))
-      .catch((err) => console.error(err));
-  }
+  const handleApprove = (id) => {
+    setLoans(
+      loans.map((loan) =>
+        loan.id === id ? { ...loan, status: "Approved" } : loan
+      )
+    );
+  };
 
   return (
-    <div>
-      <h2 className="text-primary mb-4">Loan Approval Center</h2>
-      {loans.length === 0 ? (
-        <p className="text-muted">No loan applications found.</p>
-      ) : (
-        <table className="table table-striped">
-          <thead>
-            <tr>
-              <th>Client</th>
-              <th>Amount</th>
-              <th>Status</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody>
-            {loans.map((loan) => (
-              <tr key={loan.id}>
-                <td>{loan.clientName}</td>
-                <td>Ksh {loan.amount}</td>
-                <td>{loan.status}</td>
-                <td>
-                  {loan.status !== "Approved" && (
-                    <button
-                      className="btn btn-success btn-sm"
-                      onClick={() => handleApprove(loan.id)}
-                    >
-                      Approve
-                    </button>
-                  )}
-                </td>
+    <div className="container my-5">
+      <Card className="shadow-sm border-0">
+        <Card.Body>
+          <h3 className="mb-4 fw-semibold text-secondary">Loan Approvals</h3>
+          <Table striped bordered hover responsive>
+            <thead>
+              <tr>
+                <th>Client Name</th>
+                <th>Loan Amount</th>
+                <th>Status</th>
+                <th>Action</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
+            </thead>
+            <tbody>
+              {loans.map((loan) => (
+                <tr key={loan.id}>
+                  <td>{loan.name}</td>
+                  <td>${loan.amount}</td>
+                  <td>{loan.status}</td>
+                  <td>
+                    {loan.status === "Pending" ? (
+                      <Button
+                        variant="success"
+                        size="sm"
+                        onClick={() => handleApprove(loan.id)}
+                      >
+                        Approve
+                      </Button>
+                    ) : (
+                      <Button variant="secondary" size="sm" disabled>
+                        Approved
+                      </Button>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </Table>
+        </Card.Body>
+      </Card>
     </div>
   );
 }
